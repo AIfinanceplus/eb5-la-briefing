@@ -6,9 +6,9 @@ window.DATAROOM_CONFIG = {
   // Optional secondary webhook (e.g., Google Apps Script Web App URL for Google Sheets auto-logging)
   customWebhookUrl: "",
 
-  ndaVersion: "NDA-EB5-LA-2027V2",
-  disclosingParty: "本资料提供方及其合作项目机构（以下简称“披露方”）",
-  projectTitle: "美国 EB-5 投资移民与洛杉矶三宗住宅项目分析（2027 新政修订版 · 21 页）",
+  ndaVersion: "NCNDA-EB5-LA-2027V3",
+  disclosingParty: "本资料提供方及其指定顾问机构（以下简称“披露方”）",
+  projectTitle: "美国 EB-5 投资移民与南加州精选住宅项目分析（2027 新政修订版 · 21 页）",
   totalSlides: 21,
   files: {
     pdf: {

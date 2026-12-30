@@ -2,7 +2,7 @@
   "use strict";
 
   var CFG = window.DATAROOM_CONFIG || {};
-  var SESSION_KEY = "eb5_la_nda_record_v2";
+  var SESSION_KEY = "eb5_la_ncnda_record_v3";
 
   // 32-byte symmetric mask key matching prepare_portal_assets.py
   var MASK_KEY = new Uint8Array([
@@ -278,7 +278,7 @@
         "电子邮箱": record.email,
         "联系地址": record.address,
         "签署时间": record.signedAtLocal + " (" + record.signedAtISO + ")",
-        "协议版本": CFG.ndaVersion || "NDA-EB5-LA-2027V2",
+        "协议版本": CFG.ndaVersion || "NCNDA-EB5-LA-2027V3",
         "电子签名校验码": "手写签名已采集 · SHA256-" + record.sigHash,
         "访问时区与设备": clientMeta
       };
@@ -333,7 +333,7 @@
 
     var record = {
       agreementId: genAgreementId(),
-      ndaVersion: CFG.ndaVersion || "NDA-EB5-LA-2027V2",
+      ndaVersion: CFG.ndaVersion || "NCNDA-EB5-LA-2027V3",
       fullName: fullNameEl.value.trim(),
       phone: phoneEl.value.trim(),
       email: emailEl.value.trim(),
@@ -458,17 +458,17 @@
       "p{font-size:13px;margin:0 0 8px;text-align:justify;}",
       ".sig-area{margin-top:22px;padding-top:16px;border-top:1px solid #E2E8F0;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;}",
       ".sig-img{max-height:85px;border-bottom:1px solid #0F223D;padding-bottom:4px;}</style></head><body>",
-      "<div class='box'><h1>保密及非规避协议（已签署回执）</h1>",
+      "<div class='box'><h1>保密、非规避及非招揽协议（已签署回执）</h1>",
       "<div class='sub'>协议编号：" + esc(activeRecord.agreementId) + " &nbsp;|&nbsp; 版本：" + esc(activeRecord.ndaVersion) + "</div>",
       "<div class='meta'>",
-      "<div><strong>披露方：</strong>本资料提供方及其关联项目合作机构</div>",
+      "<div><strong>披露方：</strong>本资料提供方及其指定顾问机构</div>",
       "<div><strong>接收方（签字人）：</strong>" + esc(activeRecord.fullName) + "</div>",
       "<div><strong>联系电话：</strong>" + esc(activeRecord.phone) + " &nbsp;&nbsp;|&nbsp;&nbsp; <strong>电子邮箱：</strong>" + esc(activeRecord.email) + "</div>",
       "<div><strong>联系地址：</strong>" + esc(activeRecord.address) + "</div>",
       "<div><strong>签署时间：</strong>" + esc(activeRecord.signedAtLocal) + " (" + esc(activeRecord.signedAtISO) + ")</div>",
       "<div><strong>电子签名校验指纹：</strong>SHA256-" + esc(activeRecord.sigHash) + "</div>",
       "</div>",
-      "<p>接收方确认已完整阅读并同意遵守《保密及非规避协议》全部条款：对本资料室提供的美国 EB-5 投资移民与洛杉矶三宗住宅项目演示文稿及相关财务、法务分析严格保密，仅用于个人或家庭潜在认购评估，未经书面许可不得向第三方外传；确认本材料不构成证券发行要约或法律税务建议；并确认电子签名与亲笔签名具同等法律效力（保密期限两年，适用美国加利福尼亚州法律）。</p>",
+      "<p><strong>核心约定摘要：</strong>接收方确认已完整阅读并同意遵守《保密、非规避及非招揽协议》（版本 " + esc(activeRecord.ndaVersion) + "）全部条款：1）对解锁查阅及下载之美国 EB-5 及南加州精选住宅项目全部非公开资料严格保密（保密期 2 年）；2）未经披露方事先书面授权，在签署日起三（3）年内不得直接或间接绕过披露方联系、接洽项目开发商、区域中心、基金管理人等任何项目关联方或绕行认购、转介第三方；3）违约须赔偿全部直接及间接损失，并按行业惯例支付目标项目单份最低投资额 10% 或 USD $50,000（以较高者为准）之约定违约金，同时披露方有权申请禁令救济并向违约方追偿全部合理律师费与诉讼费用；4）适用美国加利福尼亚州法律，由加州橙县法院专属管辖，电子签名与亲笔签名具同等法律效力。</p>",
       "<div class='sig-area'><div><div style='font-size:12px;color:#64748B;'>接收方电子签名（Electronic Signature）：</div>",
       "<img class='sig-img' src='" + activeRecord.signatureDataUrl + "' alt='电子签名'/></div>",
       "<div style='font-size:12px;color:#64748B;text-align:right;'>签署状态：已生效<br/>可直接使用浏览器“打印 -> 另存为 PDF”归档</div></div>",
