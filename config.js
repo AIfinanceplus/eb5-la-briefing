@@ -1,8 +1,7 @@
 // Data Room Configuration
 window.DATAROOM_CONFIG = {
-  // Primary email notification endpoint (FormSubmit AJAX -> beijinglining@gmail.com)
-  // Note: Click "Activate Form" once in the initial confirmation email sent to beijinglining@gmail.com.
-  notifyEndpoint: "https://formsubmit.co/ajax/beijinglining@gmail.com",
+  // Primary email notification endpoint (FormSubmit masked token -> user inbox)
+  notifyEndpoint: "https://formsubmit.co/ajax/ab72a6253b20ac1556c50bcc3852763b",
 
   // Optional secondary webhook (e.g., Google Apps Script Web App URL for Google Sheets auto-logging)
   customWebhookUrl: "",
